@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Skillbox Holding Book Club//Calendar//RU
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:skillbox-book-club-20261224@club
+DTSTAMP:20261203T104652Z
+DTSTART:20261224T180000
+SUMMARY:Книжный клуб — «Вечера на хуторе бли
+ з Диканьки»
+DESCRIPTION:Онлайн-обсуждение. Время из закреп
+ а. Часовой пояс и ссылку уточняйте в чате
+  клуба.
+LOCATION:Онлайн
+END:VEVENT
+END:VCALENDAR
