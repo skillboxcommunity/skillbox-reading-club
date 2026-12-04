@@ -5,11 +5,10 @@ CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:skillbox-book-club-20261223@club
 DTSTAMP:20261203T104652Z
-DTSTART:20261223T180000
+DTSTART:20261223T150000Z
 SUMMARY:Книжный клуб — «Сияние»
-DESCRIPTION:Онлайн-обсуждение. Время из закреп
- а. Часовой пояс и ссылку уточняйте в чате
-  клуба.
+DESCRIPTION:Онлайн-обсуждение в 18:00 по московс
+ кому времени.
 LOCATION:Онлайн
 END:VEVENT
 END:VCALENDAR

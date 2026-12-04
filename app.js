@@ -1,7 +1,5 @@
 "use strict";
 
-const clubChat = "https://vk.com/im?sel=c42";
-const sourceLink = id => clubChat + "&msgid=" + id;
 const get = id => document.getElementById(id);
 const dialog = get("detail-dialog");
 const content = get("dialog-content");
@@ -36,37 +34,35 @@ function showDialog(title, body) {
   heading.focus();
 }
 
-const pastEvent = {day: 30, month: "ноября", title: "Без спойлеров"};
+const pastEvent = {day: 30, month: "ноября", title: "Без спойлеров", description: "Делимся первыми впечатлениями от прочитанного."};
 const events = [
-  {day: 3, title: "Фото-день"},
-  {day: 6, title: "Книжный мем"},
-  {day: 8, title: "День фактов"},
-  {day: 11, title: "Книга на экране и кастинг мечты"},
-  {day: 14, title: "Чек-пойнт"},
-  {day: 16, title: "Собираем мудборд"},
-  {day: 18, title: "Музыка книги"},
-  {day: 21, title: "Книжная закладка"},
+  {day: 3, title: "Фото-день", description: "Отправляем фото наших уютных чтений"},
+  {day: 6, title: "Книжный мем", description: "Делимся книжными мемами"},
+  {day: 8, title: "День фактов", description: "Обсуждаем факты о книгах, которые сейчас читаем в клубе"},
+  {day: 11, title: "Книга на экране и кастинг мечты", description: "Обсуждаем экранизации, образы героев, и кто из актёров хорошо сыграл бы книжных персонажей"},
+  {day: 14, title: "Чек-пойнт", description: "Сверяемся, кто на какой странице"},
+  {day: 16, title: "Собираем мудборд", description: "Собираем несколько изображений, передающих атмосферу книги"},
+  {day: 18, title: "Музыка книги", description: "Отправляем треки, которые подходят к атмосфере произведения"},
+  {day: 21, title: "Книжная закладка", description: "Обсуждаем любимые цитаты, фразы или моменты из книги"},
   {day: 23, title: "Обсуждаем «Сияние»", file: "meeting-king.ics"},
   {day: 24, title: "Обсуждаем «Вечера на хуторе близ Диканьки»", file: "meeting-gogol.ics"}
 ];
 const dateLabel = event => event.day + " " + (event.month || "декабря");
-const eventFormat = event => event.file ? "18:00 · Онлайн-встреча" : "Активность в чате";
+const eventFormat = event => event.file ? "18:00 мск · Онлайн-встреча" : "Активность в чате";
 
 function openEvent(event) {
-  const info = event.file
-    ? "Онлайн-встреча. Время указано как в закрепе, часовой пояс уточняйте в чате клуба."
-    : "Активность в чате книжного клуба.";
-  const actions = textNode("div", "", "dialog-actions");
+  const body = [
+    textNode("p", dateLabel(event) + " 2026"),
+    textNode("p", event.file ? "Онлайн-встреча в 18:00 мск." : event.description, "muted")
+  ];
   if (event.file) {
-    const download = link("Добавить в календарь (.ics)", event.file, "button secondary");
+    const actions = textNode("div", "", "dialog-actions");
+    const download = link("Добавить в календарь (.ics)", event.file + "?v=msk", "button secondary");
     download.download = event.file;
     actions.append(download);
+    body.push(actions);
   }
-  actions.append(link("Анонс в VK", sourceLink(event.file ? 3 : 3058), "text-btn", true));
-  showDialog(event.title, [
-    textNode("p", dateLabel(event) + " 2026" + (event.file ? " · 18:00" : "")),
-    textNode("p", info, "muted"), actions
-  ]);
+  showDialog(event.title, body);
 }
 
 function eventRow(event, showMonth = false) {
@@ -89,7 +85,7 @@ get("all-events").addEventListener("click", () => {
 function openPoster() {
   const image = document.createElement("img");
   image.src = "calendar-december.webp";
-  image.alt = "Иллюстрированный календарь книжного клуба на декабрь. Встречи 23 и 24 декабря в 18:00.";
+  image.alt = "Иллюстрированный календарь книжного клуба на декабрь. Встречи 23 и 24 декабря в 18:00 мск.";
   image.width = 1280;
   image.height = 896;
   const actions = textNode("div", "", "dialog-actions");
@@ -187,8 +183,7 @@ function openBook(book) {
   (book.attachments || []).forEach((path, index) => actions.append(
     link("Открыть список " + (index + 1), path, "button secondary", true)
   ));
-  actions.append(link("Сообщение в VK", sourceLink(book.source), "text-btn", true));
-  body.push(actions);
+  if (actions.childElementCount) body.push(actions);
   showDialog(book.title, body);
 }
 
