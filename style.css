@@ -55,8 +55,8 @@ h1 { font-size: clamp(3.15rem, 6.8vw, 6.15rem); letter-spacing: -.055em; text-sh
 .hero-copy > p:not(.eyebrow) { color: #f7e8d9; margin: 20px 0 25px; max-width: 385px; font-size: 1.035rem; }
 .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 43px; padding: 9px 16px; border: 1px solid transparent; border-radius: 8px; font-weight: 650; font-size: .9rem; text-decoration: none; }
-.primary { background: var(--skillbox-blue); color: #fff; }
-.primary:hover { background: #2e2cda; }
+.primary { background: #f3c987; color: #362018; }
+.primary:hover { background: #ffe5b6; }
 .outline { color: white; border-color: #d3a674aa; background: #2f211bb0; }
 .outline:hover { background: #ffffff24; }
 .secondary { color: var(--plum); background: var(--surface); border-color: #dbc4aa; }
