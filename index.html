@@ -6,9 +6,9 @@
   <meta name="description" content="Книги месяца, календарь встреч и библиотека Книжного клуба Skillbox Holding.">
   <title>Книжный клуб Skillbox Holding</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=graphik">
+  <link rel="stylesheet" href="style.css?v=shelf-titles">
   <script defer src="books.js"></script>
-  <script defer src="app.js?v=calendar-msk"></script>
+  <script defer src="app.js?v=shelf-titles"></script>
 </head>
 <body>
   <a class="skip" href="#main">К содержанию</a>
@@ -21,7 +21,7 @@
         <a href="#recommendations" data-show="recommendations">Рекомендации</a>
         <a href="#shelf" data-show="shelf">Книжная полка</a>
       </nav>
-      <a class="chat-link" href="https://vk.me/join/4rLCIcY5awFtxR0vtxj4oGvzzrbod3//X2E=" target="_blank" rel="noopener" aria-label="Чат клуба во ВКонтакте">
+      <a id="club-chat" class="chat-link" href="https://vk.me/join/4rLCIcY5awFtxR0vtxj4oGvzzrbod3//X2E=" target="_blank" rel="noopener" aria-label="Чат клуба во ВКонтакте">
         Чат клуба
         <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <rect x="3" y="5" width="18" height="14" fill="#fff"/>
@@ -58,7 +58,7 @@
           <div class="agenda-events" id="agenda-events"></div>
           <button type="button" class="calendar-poster" id="calendar-poster">
             <img src="calendar-thumb.webp" width="100" height="70" alt="">
-            <span><strong>Афиша декабря</strong><small>Открыть календарь из чата</small></span>
+            <span><strong>Афиша декабря</strong><small>Подробности — в чате клуба</small></span>
           </button>
         </div>
       </section>

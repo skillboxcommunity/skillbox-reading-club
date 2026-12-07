@@ -270,8 +270,10 @@ select { appearance: none; padding: 8px 31px 8px 12px; }
   line-height: 1.15;
 }
 .catalog-card[data-cover] strong {
+  align-self: stretch;
   margin: 0;
   font: 600 clamp(1.13rem, 2vw, 1.52rem)/1.08 var(--font-family);
+  overflow-wrap: normal;
 }
 .catalog-card[data-cover] .author { color: #f5e1c8; font-size: .83rem; line-height: 1.2; }
 .catalog-card[data-cover] .save {
@@ -308,6 +310,9 @@ dialog::backdrop { background: #2a1b16b0; }
 .dialog-inner .event-row { padding-block: 9px; }
 .poster-dialog { width: min(100% - 28px, 950px); }
 .poster-dialog img { width: auto; max-height: 66vh; height: auto; object-fit: contain; margin: 0 auto; border-radius: 9px; }
+@media (max-width: 1040px) {
+  #catalog[data-section="shelf"] .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 930px) {
   .wrap { width: calc(100% - 40px); }
   .topbar-inner { flex-wrap: wrap; justify-content: space-between; gap: 6px; padding: 11px 0 7px; }
@@ -355,7 +360,7 @@ dialog::backdrop { background: #2a1b16b0; }
   .cover-stage img { width: 83px; }
   .footer { flex-direction: column; }
 }
-@media (max-width: 355px) {
+@media (max-width: 605px) {
   #catalog[data-section="shelf"] .catalog-grid:not(:empty) { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { :root { scroll-behavior: auto; } }

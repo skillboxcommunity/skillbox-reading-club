@@ -88,12 +88,13 @@ function openPoster() {
   image.alt = "Иллюстрированный календарь книжного клуба на декабрь. Встречи 23 и 24 декабря в 18:00 мск.";
   image.width = 1280;
   image.height = 896;
+  const chat = link("Подробности — в чате клуба", get("club-chat").href, "text-btn", true);
   const actions = textNode("div", "", "dialog-actions");
   actions.append(action("Все события списком", "button secondary", () => get("all-events").click()));
   const download = link("Скачать афишу", "calendar-december.webp", "text-btn");
   download.download = "Афиша книжного клуба — декабрь 2026.webp";
   actions.append(download);
-  showDialog("Афиша декабря", [image, actions]);
+  showDialog("Афиша декабря", [image, chat, actions]);
   dialog.classList.add("poster-dialog");
 }
 get("calendar-poster").addEventListener("click", openPoster);
@@ -221,6 +222,26 @@ function catalogCard(book) {
   return card;
 }
 
+function fitShelfTitles() {
+  if (activeTab !== "shelf") return;
+  const titles = bookList.querySelectorAll("[data-cover] strong");
+  const minSize = parseFloat(getComputedStyle(document.documentElement).fontSize) * .875;
+  const text = document.createRange();
+  for (const title of titles) {
+    title.style.fontSize = "";
+    title.style.whiteSpace = "nowrap";
+    const available = title.clientWidth;
+    text.selectNodeContents(title);
+    const naturalWidth = text.getBoundingClientRect().width;
+    if (available > 0 && naturalWidth > available) {
+      const baseSize = parseFloat(getComputedStyle(title).fontSize);
+      const fittedSize = Math.floor(baseSize * (available - 1) / naturalWidth * 10) / 10;
+      title.style.fontSize = `${Math.max(minSize, fittedSize)}px`;
+    }
+    title.style.whiteSpace = "";
+  }
+}
+
 function renderCatalog() {
   const terms = normalize(query.value).split(/\s+/).filter(Boolean);
   const matches = series[activeTab].books.filter(book => {
@@ -231,6 +252,7 @@ function renderCatalog() {
   });
   const visible = matches.slice(0, visibleLimit);
   bookList.replaceChildren(...visible.map(catalogCard));
+  fitShelfTitles();
   get("result-count").textContent = matches.length
     ? "Показано " + visible.length + " из " + matches.length
     : savedOnly && !query.value && !genre.value
@@ -289,5 +311,7 @@ more.addEventListener("click", () => {
   renderCatalog();
   bookList.children[nextIndex]?.querySelector("button")?.focus();
 });
+new ResizeObserver(fitShelfTitles).observe(bookList);
+document.fonts.addEventListener("loadingdone", fitShelfTitles);
 selectTab("recommendations");
 applyHash();
