@@ -9,6 +9,11 @@ const textNode = (tag, value, className) => {
   if (className) node.className = className;
   return node;
 };
+const genreBadge = genre => {
+  const badge = textNode("span", genre, "tag");
+  badge.dataset.genre = genre;
+  return badge;
+};
 const link = (label, href, className = "text-btn", external = false) => {
   const node = textNode("a", label, className);
   node.href = href;
@@ -132,7 +137,7 @@ current.forEach((book, index) => {
   cover.append(image);
   const info = textNode("div", "", "current-info");
   info.append(
-    textNode("span", book.genre, "tag"),
+    genreBadge(book.genre),
     textNode("h3", book.title),
     textNode("p", book.author + " · " + book.pages + " стр.", "author"),
     textNode("p", book.note, "note"),
@@ -193,7 +198,7 @@ function catalogCard(book) {
   if (activeTab === "shelf") card.dataset.cover = shelf.indexOf(book) % 6;
   const openButton = action("", "book-link", () => openBook(book));
   openButton.append(
-    textNode("span", book.genre, "tag"),
+    genreBadge(book.genre),
     textNode("strong", book.title),
     textNode("span", book.author || "Автор уточняется", "author")
   );

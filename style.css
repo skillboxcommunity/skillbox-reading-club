@@ -110,7 +110,16 @@ h1 { font-size: clamp(3.15rem, 6.8vw, 6.15rem); letter-spacing: -.055em; text-sh
 .cover-stage img { z-index: 1; width: 105px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 2px 6px 6px 2px; box-shadow: -2px 6px 7px #30271935, 9px 16px 27px #30271952; transform: rotate(-6deg); }
 .cover-stage.king img { transform: rotate(5deg); }
 .current-info { padding: 17px 17px 15px; display: flex; flex-direction: column; flex: 1; align-items: flex-start; }
-.tag { display: inline-block; border-radius: 5px; padding: 3px 7px; background: var(--tint); color: var(--plum); font-size: .78rem; font-weight: 600; }
+.tag { display: inline-block; border-radius: 5px; padding: 3px 7px; background: var(--genre-bg, var(--tint)); color: var(--genre-ink, var(--plum)); font-size: .78rem; font-weight: 600; }
+.tag[data-genre="Детектив"] { --genre-bg: #bde5f5; --genre-ink: #174963; }
+.tag[data-genre="Детская литература"] { --genre-bg: #ffd1a8; --genre-ink: #713e1d; }
+.tag[data-genre="Классика"] { --genre-bg: #f6df9e; --genre-ink: #5e451a; }
+.tag[data-genre="Мистика"] { --genre-bg: #e4cef2; --genre-ink: #593173; }
+.tag[data-genre="Нон-фикшн"] { --genre-bg: #dce8ac; --genre-ink: #3d4d1f; }
+.tag[data-genre="Проза"] { --genre-bg: #f9d1e4; --genre-ink: #702d53; }
+.tag[data-genre="Психология"] { --genre-bg: #b4e8d8; --genre-ink: #164c43; }
+.tag[data-genre="Фантастика и фэнтези"] { --genre-bg: #ced7ff; --genre-ink: #303e79; }
+.tag[data-genre="Хоррор"] { --genre-bg: #f6bdba; --genre-ink: #722c32; }
 .current-info h3 { font-size: clamp(1.36rem, 2.25vw, 2rem); margin: 10px 0 5px; }
 .author { margin: 0; color: var(--muted); font-size: .91rem; }
 .current-info .note { margin: 11px 0 13px; font-size: .92rem; color: var(--muted); }
@@ -172,7 +181,6 @@ select { appearance: none; padding: 8px 31px 8px 12px; }
 .catalog-card strong { display: block; margin: 7px 0 2px; line-height: 1.18; }
 .catalog-card .book-link:hover strong { text-decoration: underline; text-underline-offset: 3px; }
 .catalog-card .author { font-size: .83rem; }
-#catalog[data-section="recommendations"] .tag { background: var(--berry-light); color: var(--berry); }
 
 .save { align-self: start; width: 33px; height: 35px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 7px; background: none; color: var(--plum); }
 .save svg { width: 16px; }
@@ -263,9 +271,7 @@ select { appearance: none; padding: 8px 31px 8px 12px; }
 .catalog-card[data-cover] .book-link:focus-visible,
 .catalog-card[data-cover] .save:focus-visible { outline-color: #ffe0aa; }
 .catalog-card[data-cover] .tag {
-  padding: 0;
-  background: none;
-  color: var(--foil);
+  padding: 2px 6px;
   font-size: .79rem;
   line-height: 1.15;
 }
